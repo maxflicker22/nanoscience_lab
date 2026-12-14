@@ -1,0 +1,150 @@
+\usepackage{graphicx}
+%\usepackage{subfig}
+ % subfigures
+%language
+%https://www.overleaf.com/learn/latex/German
+\usepackage[utf8]{inputenc}                         %input encoding (umlaute)
+\usepackage[T1]{fontenc}                            %correct encoding in resulting PDF
+\usepackage[english]{babel} %changed from ngerman
+%German-specific commands
+\usepackage{csquotes}                               %quotation, https://www.overleaf.com/learn/latex/Typesetting_quotations
+
+
+%document stuff
+\usepackage[style=numeric]{biblatex}                %better than builtin bibtex, https://www.overleaf.com/learn/latex/Bibliography_management_with_biblatex
+    \addbibresource{bibliography.bib}
+\usepackage{fancyhdr}                               %custom header & footer, https://www.overleaf.com/learn/latex/Headers_and_footers
+\usepackage{titling}                                %permanently available title, author, ...
+\usepackage{lastpage}                               %total page number
+\usepackage[margin=1in,headheight=28pt]{geometry}   %margins, headheight: 15/28pt for single/double line header
+\usepackage{pdflscape}                              %single landscape pages, e.g. matplotlib outputs
+\usepackage{pdfpages}                               %include PDFs, https://ctan.org/pkg/pdfpages?lang=en
+\usepackage[colorlinks,linkcolor = blue,citecolor=blue,linktoc=page]{hyperref}                               %links, https://www.overleaf.com/learn/latex/Hyperlinks
+%\usepackage[backend=biber, style=numeric]{biblatex}
+
+
+%math, physics
+\usepackage{amsmath,amsthm,amsfonts,amssymb}        %equation formatting, theorems, fonts (blackboard), access to symbols, https://www.overleaf.com/learn/latex/Mathematical_expressions, https://www.overleaf.com/learn/latex/Theorems_and_proofs, https://www.overleaf.com/learn/latex/Mathematical_fonts, https://www.overleaf.com/learn/latex/List_of_Greek_letters_and_math_symbols
+\usepackage{eurosym}
+\usepackage[locale=DE,output-decimal-marker={,},separate-uncertainty=true,per-mode=symbol-or-fraction,range-phrase=-]{siunitx} %units, https://ctan.org/pkg/siunitx?lang=en
+    %custom units
+    \DeclareSIUnit\va{VA}                           %apparent power
+    \DeclareSIUnit\var{var}                         %volt-ampere reactive
+    \DeclareSIUnit\umdr{U}                          %revolutions
+    \DeclareSIUnit\px{px}                           %pixel
+    \DeclareSIUnit\torr{Torr}                       %torr
+    \DeclareSIUnit\EUR{\text{\euro}}                %euro
+    \DeclareSIUnit\cps{cps}                         %counts per second
+    \DeclareSIUnit\Imp{Imp}                         %impulses
+    \DeclareSIUnit\bar{bar}
+    \DeclareSIUnit\angstrom{\text {Å}}
+
+%tables
+\usepackage{multirow}                               %multi row cells, for multicolumn no import is needed, https://www.overleaf.com/learn/latex/Tables#Combining_rows_and_columns
+\usepackage{array}                                  %fixed sized cells, https://www.overleaf.com/learn/latex/Tables#Tables_with_fixed_length
+\usepackage{float}                                  %positioning, https://www.overleaf.com/learn/latex/Positioning_of_Figures
+\usepackage{longtable}                              %multipage tables, https://www.overleaf.com/learn/latex/Tables#Multi-page_tables
+\usepackage{enumitem}                               %customisable lists
+
+%graphics
+\usepackage{graphicx}
+\usepackage{varwidth}
+%graphics, https://www.overleaf.com/learn/latex/Inserting_Images
+    \graphicspath{ {./images/} }                        %images in subfolder to keep root clean
+\usepackage{caption}                                %more caption options
+\usepackage{subcaption}                             %captions of subfigures
+    \captionsetup[table]{skip=6pt}
+%\usepackage{tikz}                                   %generate graphics, https://www.overleaf.com/learn/latex/TikZ_package
+%\usepackage{pgfplots}                               %generate plots, https://www.overleaf.com/learn/latex/Pgfplots_package
+%    \pgfplotsset{compat=1.9}
+%\usepackage{epic}                                   %better picture mode, https://ctan.org/pkg/epic?lang=en
+
+%disciplines other than math & physics
+\usepackage[version=4]{mhchem}                      %simpler to use than chemfig, https://www.overleaf.com/learn/latex/Chemistry_formulae
+
+%utility
+\usepackage{todonotes}                              %todo annotations
+\usepackage[normalem]{ulem}                         %strike through text
+
+%Code-darstellen:
+%Code-darstellen:
+\usepackage{listings}
+\usepackage{color} %red, green, blue, yellow, cyan, magenta, black, white
+\definecolor{mygreen}{RGB}{28,172,0} % color values Red, Green, Blue
+\definecolor{mylilas}{RGB}{170,55,241}
+
+\lstset{language=Matlab,%
+    %basicstyle=\color{red},
+    breaklines=true,%
+    morekeywords={matlab2tikz},
+    keywordstyle=\color{blue},%
+    morekeywords=[2]{1}, keywordstyle=[2]{\color{black}},
+    identifierstyle=\color{black},%
+    stringstyle=\color{mylilas},
+    commentstyle=\color{mygreen},%
+    showstringspaces=false,%without this there will be a symbol in the places where there is a space
+    numbers=left,%
+    numberstyle={\tiny \color{black}},% size of the numbers
+    numbersep=9pt, % this defines how far the numbers are from the text
+    emph=[1]{for,end,break},emphstyle=[1]\color{red}, %some words to emphasise
+    %emph=[2]{word1,word2}, emphstyle=[2]{style}, 
+    }
+\lstset{literate=
+  {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+  {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+  {à}{{\`a}}1 {è}{{\`e}}1 {ì}{{\`i}}1 {ò}{{\`o}}1 {ù}{{\`u}}1
+  {À}{{\`A}}1 {È}{{\'E}}1 {Ì}{{\`I}}1 {Ò}{{\`O}}1 {Ù}{{\`U}}1
+  {ä}{{\"a}}1 {ë}{{\"e}}1 {ï}{{\"i}}1 {ö}{{\"o}}1 {ü}{{\"u}}1
+  {Ä}{{\"A}}1 {Ë}{{\"E}}1 {Ï}{{\"I}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1
+  {â}{{\^a}}1 {ê}{{\^e}}1 {î}{{\^i}}1 {ô}{{\^o}}1 {û}{{\^u}}1
+  {Â}{{\^A}}1 {Ê}{{\^E}}1 {Î}{{\^I}}1 {Ô}{{\^O}}1 {Û}{{\^U}}1
+  {ã}{{\~a}}1 {ẽ}{{\~e}}1 {ĩ}{{\~i}}1 {õ}{{\~o}}1 {ũ}{{\~u}}1
+  {Ã}{{\~A}}1 {Ẽ}{{\~E}}1 {Ĩ}{{\~I}}1 {Õ}{{\~O}}1 {Ũ}{{\~U}}1
+  {œ}{{\oe}}1 {Œ}{{\OE}}1 {æ}{{\ae}}1 {Æ}{{\AE}}1 {ß}{{\ss}}1
+  {ű}{{\H{u}}}1 {Ű}{{\H{U}}}1 {ő}{{\H{o}}}1 {Ő}{{\H{O}}}1
+  {ç}{{\c c}}1 {Ç}{{\c C}}1 {ø}{{\o}}1 {å}{{\r a}}1 {Å}{{\r A}}1
+  {€}{{\euro}}1 {£}{{\pounds}}1 {«}{{\guillemotleft}}1
+  {»}{{\guillemotright}}1 {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {¿}{{?`}}1 {¡}{{!`}}1 
+}
+
+
+%custom operators, https://www.overleaf.com/learn/latex/Operators#Defining_your_own_operators
+\DeclareMathOperator{\arsinh}{arsinh}               %trig
+\DeclareMathOperator{\arcosh}{arcosh}
+\DeclareMathOperator{\artanh}{artanh}
+\DeclareMathOperator{\grad}{grad}                   %multivariate analysis
+\let\div\relax
+\DeclareMathOperator{\div}{div}
+\DeclareMathOperator{\rot}{rot}
+\DeclareMathOperator{\dom}{dom}                     %functional analysis
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\Vol}{Vol}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Avg}{Avg}                     %staticstics
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\StD}{StD}
+\DeclareMathOperator{\CoV}{CoV}
+\DeclareMathOperator{\sgn}{sgn}                     %other
+\DeclareMathOperator{\tr}{tr}
+
+%theorems, https://www.overleaf.com/learn/latex/Theorems_and_proofs
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{bemerkung}{Bemerkung}[definition]
+\newtheorem{satz}{Satz}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{korollar}{Korollar}[section]
+
+%math columns, https://tex.stackexchange.com/q/257128
+\newcolumntype{L}{>{$}l<{$}}
+\newcolumntype{C}{>{$}c<{$}}
+\newcolumntype{R}{>{$}r<{$}}
+
+\pagestyle{fancyplain}
+\fancyhead[L]{\thedate}
+\fancyhead[C]{\theauthor}
+\fancyhead[R]{\thetitle}
+\fancyfoot[C]{\thepage{ }/ \pageref*{LastPage}}
+
+\usepackage{cleveref}

@@ -1,0 +1,64 @@
+\section{Theoretical Background}
+\label{sec:theory}
+
+The experimental procedure and theoretical principles in this report are based on the work on wet-chemical synthesis of colloidal gold nanoparticles by A. N. Hubley at Graz University of Technology. \cite{hubley2018}.
+
+
+\subsection{Motivation and Colloidal Stability}
+\label{sec:theory_stability}
+
+At the nanoscale, gold exhibits unique optical and electronic properties not present in the bulk material, making gold nanoparticles highly valuable for applications in medical diagnostics, sensing, and optics. Because these properties depend strongly on particle geometry, modern synthesis aims to precisely control nanoparticle size, shape, and purity. However, seed-mediated synthesis often leaves behind unreacted spherical seeds, requiring effective separation methods. Traditional centrifugation can trigger irreversible aggregation, whereas tuning the ionic strength of the solution provides a gentle, geometry-selective purification alternative~\cite{hubley2018}.
+
+The behavior of such suspensions is governed by Derjaguin-Landau-Verwey-Overbeek (DLVO) theory, which describes the balance between attractive Van der Waals forces and repulsive electrostatic forces between similarly charged particles. To prevent uncontrolled agglomeration, stabilizing capping agents such as cetyltrimethylammonium bromide (CTAB) or citrate ions are adsorbed onto the gold surface to increase electrostatic repulsion. Adding an electrolyte like NaCl screens these surface charges, lowering the repulsive barrier and causing particles to aggregate and precipitate. Because flat nanoplates possess a much larger potential contact area than nanorods or spheres, they experience stronger attractive forces and precipitate at lower salt concentrations, enabling shape-selective separation~\cite{hubley2018}.
+
+\subsection{Seed-Mediated Growth}
+\label{sec:theory_growth}
+
+To achieve narrow size distributions and anisotropic shapes, the synthesis is split into two stages:
+
+\begin{enumerate}
+    \item \textbf{Seed Formation:} Gold(III) chloride (HAuCl$_4$) is reduced to elemental gold (Au(0)) using a strong reducing agent (NaBH$_4$) in the presence of a capping agent (CTAB or sodium citrate) to halt growth and yield small, isotropic spherical seeds~\cite{hubley2018}.
+    \item \textbf{Anisotropic Growth:} The seeds are added to a growth solution containing additional gold ions, a weak reducing agent (L-ascorbic acid) that reduces Au(III) to Au(I) without triggering new nucleation, and structure-directing surfactants (a binary CTAB/BDAC mixture with AgNO$_3$ for nanorods, or CTAB with KI and NaOH for nanoplates)~\cite{hubley2018}. These surfactants bind preferentially to specific crystal facets, forcing directional growth into rods or plates~\cite{hubley2018}.
+\end{enumerate}
+
+\subsection{Optical Properties and Characteristic Absorption Bands}
+\label{sec:theory_optics}
+   
+The resulting particles are analyzed via UV-Vis spectroscopy by measuring their Localized Surface Plasmon Resonance (LSPR), the collective oscillation of conduction electrons excited by incident light. The position of the LSPR band depends on particle size and shape, so each type of particle in this experiment has a characteristic absorption band:
+
+\begin{itemize}
+    \item \textbf{Spherical seeds:} a single LSPR band at about 505--525\,nm, shifting to longer wavelengths with increasing diameter (4\,nm citrate-capped seeds at about 507\,nm, 20\,nm CTAB-capped seeds at about 524\,nm)~\cite{hubley2018}.
+    \item \textbf{Nanorods:} two bands, a transverse band near the band of spheres and a longitudinal band at longer wavelengths, whose position increases with the aspect ratio~\cite{hubley2018}.
+    \item \textbf{Triangular nanoplates:} an in-plane dipole resonance at long wavelengths in the red to near-infrared region, whose position depends on the edge length and thickness of the plates. Spherical by-products of the plate synthesis give an additional band at about 540\,nm~\cite{huang2014}.
+    \item \textbf{Unreduced gold precursor:} in the presence of bromide (e.g.\ from CTAB), Au(III) forms the [AuBr$_4$]$^-$ complex, which does not show an LSPR band but a strong absorption peak at about 382\,nm~\cite{moiraghi2015}.
+\end{itemize}
+
+\subsection{Spectral Evaluation of Size, Concentration, and Aspect Ratio}
+\label{sec:theory_evaluation}
+
+From UV-Vis absorption spectra, structural parameters of the synthesized nanoparticles can be determined quantitatively:
+
+\begin{itemize}
+    \item \textbf{Size-Dependent Extinction Coefficient:} Once the nanoparticle diameter $D$ (in nm) is estimated from the plasmon resonance peak, the corresponding molar extinction coefficient $\varepsilon$ (in $\mathrm{M^{-1}\,cm^{-1}}$) is obtained via the empirical relation~\cite{hubley2018}:
+    \begin{equation}
+        \ln(\varepsilon) = k \cdot \ln(D) + a
+        \label{eq:epsilon}
+    \end{equation}
+    where $k = 3.2111$ and $a = 10.80505$ are fit parameters for citrate-stabilized gold nanoparticles based on data by Haiss et al.~\cite{hubley2018}.
+
+    \item \textbf{Concentration via Beer--Lambert Law:} Using the maximum absorbance $A$, the molar extinction coefficient $\varepsilon$, and the cuvette optical path length $l$ (here $1.0\,\mathrm{cm}$), the molar nanoparticle concentration $C$ is calculated as~\cite{hubley2018}:
+    \begin{equation}
+        C = \frac{A}{\varepsilon \cdot l}
+        \label{eq:beer}
+    \end{equation}
+
+    \item \textbf{Aspect Ratio of Gold Nanorods:} The wavelength $\lambda_{\max}$ (in nm) of the longitudinal surface plasmon resonance peak depends on the nanorod aspect ratio $R$ (length-to-width ratio) and the dielectric constant $\varepsilon_m$ of the surrounding medium (for water, $\varepsilon_m = 1.77$)~\cite{hubley2018}:
+    \begin{equation}
+        \lambda_{\max} = (53.71 \cdot R - 42.29) \cdot \varepsilon_m + 495.14
+    \end{equation}
+    Rearranging for $R$ yields the average aspect ratio of the nanorods directly from the longitudinal peak position~\cite{hubley2018}:
+    \begin{equation}
+        R = \frac{\lambda_{\max} - 495.14}{53.71 \cdot \varepsilon_m} + 0.79
+        \label{eq:aspect}
+    \end{equation}
+\end{itemize}
